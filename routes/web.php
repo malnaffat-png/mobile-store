@@ -8,6 +8,9 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/contact', 'contact')->name('contact');
 });
 Route::view('/services', 'services')->name('services');
+Route::get('/products/category/{name}', [ProductController::class, 'category'])
+    ->whereIn('name', ['سماعات', 'شواحن', 'حماية'])
+    ->name('products.category');
 Route::resource('products', ProductController::class)
     ->only(['index', 'show']);
     Route::fallback(function () {

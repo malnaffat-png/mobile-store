@@ -60,4 +60,14 @@ class ProductController extends Controller
 
         abort(404);
     }
+    public function category($name)
+{
+    $products = [];
+    foreach ($this->products() as $product) {
+        if ($product['category'] == $name) {
+            $products[] = $product;
+        }
+    }
+    return view('products.index', compact('products'));
+}
 }
